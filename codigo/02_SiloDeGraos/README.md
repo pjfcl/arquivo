@@ -8,7 +8,7 @@
 
 ## 1. Objetivo e Utilização
 
-O **Silo de Grãos** nasceu como uma interface minimalista *mobile-first* para materializar o papel do *"Utilizador como Sensor"*. Durante cerca de dois anos, serviu como contentor temporário client-side (`localStorage`) para captar observações rápidas em estado bruto — na cozinha, no terreno ou no fluxo do quotidiano teórico — antes da sua destilação analítica.
+O **Silo de Grãos** nasceu como uma interface minimalista *mobile-first* para materializar o papel do *"Utilizador como Sensor"*. Durante cerca de dois anos (2025 e 2026), serviu como contentor temporário client-side (`localStorage`) para captar observações rápidas em estado bruto — na cozinha, no terreno ou no fluxo do quotidiano teórico — antes da sua destilação analítica.
 
 A ferramenta estruturava as notas com carimbo temporal (e, a partir da v3.10, geolocalização) e automatizava a exportação de relatórios compatíveis com os comandos `g:` (grão individual) e `ini:` (colheita total) para processamento posterior.
 
