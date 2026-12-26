@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Arquivo: Silo de Grãos (v0 – v4.0)</title>
+    <style>
+        :root {
+            --bg-color: #fcfbf9;
+            --text-color: #2c2a29;
+            --accent-color: #8c2d19;
+            --muted-color: #6e6b66;
+            --border-color: #dcd7d0;
+            --card-bg: #ffffff;
+            --font-serif: "Cardo", "Baskerville", "Georgia", serif;
+            --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            --font-mono: "IBM Plex Mono", "Courier New", monospace;
+        }
+        *, *::before, *::after { box-sizing: border-box; }
+        body {
+            margin: 0;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            font-family: var(--font-serif);
+            line-height: 1.65;
+            padding: 24px 16px 64px;
+        }
+        main { max-width: 820px; margin: 0 auto; }
+        header {
+            border-bottom: 2px solid var(--text-color);
+            padding-bottom: 16px;
+            margin-bottom: 28px;
+        }
+        .breadcrumb {
+            font-family: var(--font-sans);
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: var(--muted-color);
+            margin-bottom: 12px;
+        }
+        .badge {
+            display: inline-block;
+            font-family: var(--font-mono);
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            background: var(--accent-color);
+            color: #fff;
+            padding: 2px 8px;
+            margin-bottom: 8px;
+        }
+        h1 {
+            font-family: var(--font-sans);
+            font-size: 28px;
+            letter-spacing: 0.06em;
+            margin: 0 0 4px 0;
+            font-weight: 700;
+        }
+        .subtitle {
+            font-family: var(--font-mono);
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: var(--accent-color);
+            margin: 0;
+        }
+        h2 {
+            font-family: var(--font-sans);
+            font-size: 15px;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 6px;
+            margin-top: 36px;
+            color: var(--text-color);
+        }
+        .callout {
+            background: #f5f2eb;
+            border-left: 4px solid var(--accent-color);
+            padding: 14px 18px;
+            margin: 20px 0;
+            font-size: 15px;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 18px 0;
+            font-size: 14px;
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+        }
+        th, td {
+            padding: 10px 12px;
+            text-align: left;
+            border-bottom: 1px solid var(--border-color);
+            vertical-align: top;
+        }
+        th {
+            font-family: var(--font-sans);
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            background: #f5f2eb;
+            color: var(--text-color);
+        }
+        .mono { font-family: var(--font-mono); font-size: 12px; }
+        .actions a {
+            display: inline-block;
+            font-family: var(--font-mono);
+            font-size: 11px;
+            text-transform: uppercase;
+            color: var(--accent-color);
+            text-decoration: none;
+            margin-right: 10px;
+            border-bottom: 1px solid transparent;
+        }
+        .actions a:hover { border-bottom-color: var(--accent-color); }
+        #viewer {
+            display: none;
+            margin-top: 24px;
+            background: #1e1d1c;
+            color: #f4f1ea;
+            border: 1px solid var(--border-color);
+            padding: 16px;
+        }
+        #viewer-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #3c3a37;
+            padding-bottom: 8px;
+            margin-bottom: 12px;
+            font-family: var(--font-mono);
+            font-size: 12px;
+        }
+        #viewer button {
+            background: var(--accent-color);
+            color: #fff;
+            border: none;
+            padding: 4px 10px;
+            font-family: var(--font-mono);
+            font-size: 11px;
+            cursor: pointer;
+        }
+        pre {
+            margin: 0;
+            max-height: 460px;
+            overflow: auto;
+            font-family: var(--font-mono);
+            font-size: 12px;
+            line-height: 1.45;
+            white-space: pre;
+        }
+        footer {
+            margin-top: 48px;
+            padding-top: 16px;
+            border-top: 1px solid var(--border-color);
+            font-family: var(--font-mono);
+            font-size: 11px;
+            color: var(--muted-color);
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+    <main>
+        <div class="breadcrumb">paulolopes.org / artefactos / silo de grãos (arquivo)</div>
+        <header>
+            <span class="badge">Arquivo Encerrado &bull; 2024–2026</span>
+            <h1>SILO DE GRÃOS</h1>
+            <p class="subtitle">Protocolo P.A.R.T.E. — Registo Auto-Etnográfico Client-Side</p>
+        </header>
+
+        <section>
+            <h2>I. Objetivo e Utilização</h2>
+            <p>O <strong>Silo de Grãos</strong> foi concebido e utilizado durante cerca de dois anos como uma interface web minimalista, <em>mobile-first</em>, para recolher impressões em estado bruto — na cozinha, no terreno ou durante leituras teóricas. A ferramenta materializava o princípio do <em>Utilizador como Sensor</em>: um contentor temporário no navegador (<code>localStorage</code>) capaz de registar texto com data, hora e (nas versões finais) coordenadas geográficas, gerando relatórios estruturados compatíveis com os comandos <code>g:</code> (nota individual) e <code>ini:</code> (colheita total).</p>
+        </section>
+
+        <section>
+            <h2>II. Motivo da Interrupção</h2>
+            <div class="callout">
+                O desenvolvimento do Silo de Grãos como aplicação HTML autónoma foi interrompido por <strong>progressão para uma base de dados de notas de campo em servidor privado (<code>atanor</code>)</strong>. Os registos passaram a ser armazenados de forma soberana e durável em ficheiros Markdown (<code>.md</code>) com frontmatter YAML, integrados com scripts CGI em Chez Scheme e ligados diretamente ao arquivo de investigação.
+            </div>
+        </section>
+
+        <section>
+            <h2>III. Evolução e Inspeção de Versões</h2>
+            <p>Clique em <strong>Abrir</strong> para executar a versão no navegador ou em <strong>Ver Código</strong> para inspecionar o código-fonte diretamente nesta página.</p>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Versão</th>
+                        <th>Ficheiro</th>
+                        <th>Caracterização Técnica</th>
+                        <th>Ações</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td class="mono"><strong>v0</strong></td>
+                        <td class="mono">versoes/v0-index.html</td>
+                        <td>Protótipo inicial com Tailwind CDN, <code>localStorage</code> e link para <code>curadoria.html</code>. Sem edição nem eliminação individual.</td>
+                        <td class="actions">
+                            <a href="versoes/v0-index.html" target="_blank">Abrir</a>
+                            <a href="#viewer" onclick="verCodigo('versoes/v0-index.html', 'v0 — index.html'); return false;">Ver Código</a>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="mono"><strong>v1</strong></td>
+                        <td class="mono">versoes/v1-SiloDeGraos_01.html</td>
+                        <td>Variante inicial autónoma sem link para curadoria. Exportação <code>ini:</code>.</td>
+                        <td class="actions">
+                            <a href="versoes/v1-SiloDeGraos_01.html" target="_blank">Abrir</a>
+                            <a href="#viewer" onclick="verCodigo('versoes/v1-SiloDeGraos_01.html', 'v1 — SiloDeGraos_01.html'); return false;">Ver Código</a>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="mono"><strong>v2</strong></td>
+                        <td class="mono">versoes/v2-SiloDeGraos_02.html</td>
+                        <td>Introduz edição inline de grãos com mapeamento do índice invertido da lista.</td>
+                        <td class="actions">
+                            <a href="versoes/v2-SiloDeGraos_02.html" target="_blank">Abrir</a>
+                            <a href="#viewer" onclick="verCodigo('versoes/v2-SiloDeGraos_02.html', 'v2 — SiloDeGraos_02.html'); return false;">Ver Código</a>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="mono"><strong>v3</strong></td>
+                        <td class="mono">versoes/v3-SiloDeGraos.html</td>
+                        <td>Adiciona campos opcionais de edição de data e hora (<code>input date/time</code>).</td>
+                        <td class="actions">
+                            <a href="versoes/v3-SiloDeGraos.html" target="_blank">Abrir</a>
+                            <a href="#viewer" onclick="verCodigo('versoes/v3-SiloDeGraos.html', 'v3 — SiloDeGraos.html'); return false;">Ver Código</a>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="mono"><strong>v3.10</strong></td>
+                        <td class="mono">versoes/v3.10-SiloDeGraos_03.html</td>
+                        <td>Migração para W3.CSS CDN, modal de edição, geolocalização assíncrona e exportação individual <code>g:</code>.</td>
+                        <td class="actions">
+                            <a href="versoes/v3.10-SiloDeGraos_03.html" target="_blank">Abrir</a>
+                            <a href="#viewer" onclick="verCodigo('versoes/v3.10-SiloDeGraos_03.html', 'v3.10 — SiloDeGraos_03.html'); return false;">Ver Código</a>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="mono"><strong>v4.0</strong></td>
+                        <td class="mono">versoes/v4.0-SiloDeGraos.html</td>
+                        <td><strong>Versão final:</strong> CSS embutido offline (sem CDN), GPS em segundo plano com cache, backup/restauro JSON com fusão, escape HTML e atalho <code>Ctrl+Enter</code>.</td>
+                        <td class="actions">
+                            <a href="versoes/v4.0-SiloDeGraos.html" target="_blank">Abrir</a>
+                            <a href="#viewer" onclick="verCodigo('versoes/v4.0-SiloDeGraos.html', 'v4.0 — SiloDeGraos.html'); return false;">Ver Código</a>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="mono"><strong>Doc</strong></td>
+                        <td class="mono">curadoria/curadoria-original.html</td>
+                        <td>Ficha curatorial histórica original (preservada sem alterações).</td>
+                        <td class="actions">
+                            <a href="curadoria/curadoria-original.html" target="_blank">Abrir</a>
+                            <a href="#viewer" onclick="verCodigo('curadoria/curadoria-original.html', 'Curadoria Original'); return false;">Ver Código</a>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <div id="viewer">
+                <div id="viewer-header">
+                    <span id="viewer-title">Inspeção de código</span>
+                    <button onclick="document.getElementById('viewer').style.display='none'">Fechar</button>
+                </div>
+                <pre id="viewer-code"></pre>
+            </div>
+        </section>
+
+        <section>
+            <h2>IV. Ficheiros de Metadados</h2>
+            <p class="mono">
+                <a href="README.md" style="color: var(--accent-color);">README.md</a> &bull;
+                <a href="MANIFEST.json" style="color: var(--accent-color);">MANIFEST.json</a> &bull;
+                <a href="SHA256SUMS" style="color: var(--accent-color);">SHA256SUMS</a>
+            </p>
+        </section>
+
+        <footer>
+            PAULO LOPES &bull; ARQUIVO DE ARTEFACTOS &bull; SILO DE GRÃOS &bull; 2026
+        </footer>
+    </main>
+
+    <script>
+        async function verCodigo(caminho, titulo) {
+            const box = document.getElementById('viewer');
+            const titleEl = document.getElementById('viewer-title');
+            const codeEl = document.getElementById('viewer-code');
+            titleEl.textContent = titulo + ' (' + caminho + ')';
+            box.style.display = 'block';
+            codeEl.textContent = 'A carregar ficheiro...';
+            try {
+                const resp = await fetch(caminho);
+                if (!resp.ok) throw new Error('HTTP ' + resp.status);
+                codeEl.textContent = await resp.text();
+            } catch (err) {
+                codeEl.textContent = 'Não foi possível carregar automaticamente via file:// (restrição CORS do navegador). Abra o ficheiro diretamente ou sirva esta pasta localmente (ex: python3 -m http.server).';
+            }
+        }
+    </script>
+</body>
+</html>
